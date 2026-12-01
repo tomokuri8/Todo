@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成交！多益談判桌</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a ledger sheet on a desk. Dialogue runs as a call transcript,
+     replies are tear-off slips, the result is a red seal. One column on phones,
+     case slip beside the transcript on wide screens. */
+  --paper:#EEF3EC;      /* ledger paper */
+  --sheet:#FBFDFA;      /* the sheet you write on */
+  --rule:#C7D6CB;       /* ruled lines and borders */
+  --ink:#18243A;        /* blue-black ink */
+  --ink-soft:#56637A;   /* secondary text */
+  --pen:#1E4FC2;        /* ballpoint blue: your words, things you can press */
+  --seal:#C8321F;       /* seal-paste red: the stamp, patience lost */
+  --pencil:#6A592C;     /* margin notes */
+  --ruling:rgba(120,150,130,.22);
+  --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-ui:"Atkinson Hyperlegible","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-note:"LXGW WenKai TC","Kaiti TC","DFKai-SB","BiauKai",serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1819; --sheet:#162224; --rule:#2C4042; --ink:#E7EFE9; --ink-soft:#9FB2AD;
+    --pen:#9FB9FF; --seal:#FF6F5A; --pencil:#DCCB96; --ruling:rgba(150,190,170,.08);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1819; --sheet:#162224; --rule:#2C4042; --ink:#E7EFE9; --ink-soft:#9FB2AD;
+  --pen:#9FB9FF; --seal:#FF6F5A; --pencil:#DCCB96; --ruling:rgba(150,190,170,.08);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background-color:var(--paper); color:var(--ink);
+  font:400 17px/1.65 var(--font-ui);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--ruling) 31px 32px);
+}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+
+.desk{max-width:1040px;margin:0 auto;padding:22px 16px 64px;display:grid;gap:22px}
+.mono{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.sheet{background:var(--sheet);border:1px solid var(--rule)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;
+  border:2px solid var(--ink);border-radius:3px;background:var(--ink);color:var(--sheet);
+  font-weight:700;cursor:pointer;text-align:center;
+}
+.btn:hover{background:var(--pen);border-color:var(--pen)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:transparent;color:var(--pen);border-color:var(--pen)}
+.btn.small{min-height:36px;padding:4px 12px;font-size:15px;border-width:1.5px}
+.btn[disabled]{opacity:.45;cursor:default}
+.textbtn{background:none;border:0;padding:4px 2px;color:var(--pen);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- home ---------- */
+.home{grid-template-columns:minmax(0,1fr)}
+.mast{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:6px}
+.seal{
+  flex:none;display:grid;place-items:center;width:86px;height:86px;border:4px solid var(--seal);border-radius:10px;
+  color:var(--seal);font:900 31px/1.02 var(--font-display);writing-mode:vertical-rl;letter-spacing:.06em;
+  transform:rotate(-6deg);
+}
+.mast h1{font:900 clamp(44px,10vw,72px)/1 var(--font-display);letter-spacing:.02em}
+.mast > div:last-child{flex:1;min-width:220px}
+.mast p{max-width:30em;color:var(--ink-soft);margin-top:8px}
+.howto{display:grid;gap:10px;counter-reset:step;padding:16px 18px}
+.howto li{display:grid;grid-template-columns:28px 1fr;gap:10px;counter-increment:step}
+.howto li::before{content:counter(step);font:500 14px/28px var(--font-mono);width:28px;height:28px;text-align:center;border:1.5px solid var(--ink);border-radius:50%}
+.level{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.level .seg{display:inline-flex;border:2px solid var(--ink);border-radius:3px;overflow:hidden}
+.level .seg button{border:0;background:transparent;padding:8px 18px;min-height:42px;cursor:pointer;font-weight:700}
+.level .seg button + button{border-left:2px solid var(--ink)}
+.level .seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.level small{color:var(--ink-soft);font-size:14px}
+
+.cases{display:grid;gap:12px}
+.cases h2,.side h2{font:900 24px/1.2 var(--font-display)}
+.case{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;
+  padding:14px 16px;background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--ink);
+  cursor:pointer;transition:transform .15s ease,border-color .15s ease;
+}
+.case:hover{border-left-color:var(--seal);transform:translateX(4px)}
+.case .mono{grid-column:1/-1}
+.case .name{font:900 22px/1.25 var(--font-display)}
+.case .who{color:var(--ink-soft);font-size:15px;grid-column:1/-1}
+.stars{display:inline-flex;gap:4px}
+.stars i{width:14px;height:14px;border:2px solid var(--seal);border-radius:3px;transform:rotate(-6deg)}
+.stars i.on{background:var(--seal)}
+.aibox{padding:14px 16px;border:1px dashed var(--ink-soft);display:grid;gap:10px;background:var(--sheet)}
+.aibox p{color:var(--ink-soft);font-size:15px}
+.aibox .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.weak summary{cursor:pointer;font-weight:700;padding:6px 0}
+.weak ul{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.chip{display:inline-flex;gap:8px;align-items:baseline;padding:4px 10px;border:1px solid var(--rule);background:var(--sheet);border-radius:3px;font-size:15px}
+.chip b{font-weight:700}
+.chip span{font-family:var(--font-note);color:var(--pencil)}
+.foot{color:var(--ink-soft);font-size:14px;max-width:62ch}
+
+/* ---------- brief ---------- */
+.memo{padding:20px 20px 24px;display:grid;gap:16px;max-width:680px}
+.memo-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.memo h1{font:900 clamp(30px,7vw,44px)/1.15 var(--font-display);text-wrap:balance}
+.fields{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px 14px}
+.fields dt{font-weight:700;color:var(--ink-soft)}
+.note-line{font-family:var(--font-note);color:var(--pencil);font-size:18px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--pen)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---------- play ---------- */
+.play{grid-template-columns:minmax(0,1fr);align-items:start}
+.slipcase{padding:14px 16px;display:grid;gap:10px;border-top:6px solid var(--ink)}
+.slipcase h2{font:900 22px/1.2 var(--font-display)}
+.slipcase .goal{font-size:15px;color:var(--ink-soft)}
+.meters{display:flex;flex-wrap:wrap;gap:8px 22px}
+.meter{display:flex;align-items:center;gap:8px}
+.ticks,.boxes{display:inline-flex;gap:5px}
+.ticks i{width:7px;height:22px;background:var(--ink);border-radius:1px}
+.ticks i.gone{background:transparent;border:1.5px solid var(--seal);position:relative}
+.ticks i.gone::after{content:"";position:absolute;left:-5px;right:-5px;top:9px;border-top:2px solid var(--seal);transform:rotate(-28deg)}
+.boxes i{width:20px;height:20px;border:1.5px solid var(--ink-soft);border-radius:2px;display:grid;place-items:center}
+.boxes i.done{border-color:var(--seal);background:var(--seal);transform:rotate(-6deg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+
+.talk{display:grid;gap:16px;min-width:0}
+.log{padding:6px 16px 10px;display:grid}
+.log li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.log li:last-child{border-bottom:0}
+.log .who{font:500 12px/1.9 var(--font-mono);letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase;overflow-wrap:anywhere}
+.log .who small{display:block;width:max-content;margin-top:3px;padding:3px 5px;border:1px solid var(--ink-soft);border-radius:2px;font:500 10px/1 var(--font-mono);letter-spacing:.06em}
+.log .say{font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+.log .you .say{color:var(--pen)}
+.log .you.bad .say{text-decoration:line-through;text-decoration-color:var(--seal);text-decoration-thickness:2px}
+.log .zh{grid-column:2;color:var(--ink-soft);font-size:15px}
+.log .note{grid-template-columns:4.6em minmax(0,1fr)}
+.log .note .who{color:var(--pencil)}
+.log .note p{font:400 18px/1.6 var(--font-note);color:var(--pencil)}
+.w{background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:1px dotted var(--ink-soft);border-radius:0}
+.w:hover{color:var(--pen);border-bottom-color:var(--pen)}
+.dots{display:inline-flex;gap:5px;align-items:center;height:28px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink-soft);animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+
+.hand{display:grid;gap:10px}
+.hand-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hand-head h3{font:700 16px/1.3 var(--font-ui)}
+.slips{display:grid;gap:10px}
+.slip{
+  display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;width:100%;text-align:left;cursor:pointer;
+  padding:14px 14px 14px 12px;background:var(--sheet);border:1px solid var(--rule);border-top:2px dashed var(--ink-soft);
+  border-radius:2px;transition:transform .12s ease,border-color .12s ease;
+}
+.slip:hover:not([disabled]){transform:translateY(-3px) rotate(-.4deg);border-color:var(--pen)}
+.slip .tab{font:500 13px/1.9 var(--font-mono);color:var(--pen)}
+.slip .txt{font-size:19px;line-height:1.45;color:var(--pen);overflow-wrap:anywhere}
+.slip .zh{grid-column:2;font-size:15px;color:var(--ink-soft)}
+.slip[disabled]{cursor:default;opacity:.55}
+.slip.used .txt{text-decoration:line-through;text-decoration-color:var(--seal);color:var(--ink-soft)}
+.endbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-left:6px solid var(--seal)}
+
+/* ---------- result ---------- */
+.result{grid-template-columns:minmax(0,1fr)}
+.verdict{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:20px}
+.stamp{
+  flex:none;display:grid;place-items:center;width:124px;height:124px;border:6px solid var(--seal);border-radius:14px;
+  color:var(--seal);font:900 46px/1.02 var(--font-display);writing-mode:vertical-rl;letter-spacing:.06em;
+  transform:rotate(-8deg);animation:slam .32s cubic-bezier(.2,1.4,.4,1) both;
+}
+.stamp.lost{border-color:var(--ink-soft);color:var(--ink-soft)}
+@keyframes slam{from{transform:rotate(-8deg) scale(2.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+.verdict h1{font:900 clamp(26px,6vw,38px)/1.2 var(--font-display);text-wrap:balance}
+.verdict p{color:var(--ink-soft);margin-top:6px}
+.review{display:grid;gap:0;padding:4px 16px 8px}
+.review li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px}
+.review li:last-child{border-bottom:0}
+.review .ph{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.review .ph b{font-size:19px}
+.review .ph span{color:var(--ink-soft)}
+.review .en{font-size:15px;color:var(--ink-soft)}
+.tag{font:500 11px/1 var(--font-mono);letter-spacing:.06em;padding:4px 6px;border:1.5px solid var(--seal);color:var(--seal);border-radius:2px}
+.tag.soft{border-color:var(--ink-soft);color:var(--ink-soft)}
+
+/* ---------- word popover ---------- */
+#pop{
+  position:absolute;z-index:10;max-width:260px;padding:8px 12px;background:var(--ink);color:var(--sheet);
+  border-radius:3px;font-size:16px;display:grid;gap:2px;
+}
+#pop[hidden]{display:none}
+#pop strong{font:500 12px/1.4 var(--font-mono);letter-spacing:.06em;opacity:.8}
+
+@media (min-width:880px){
+  .home{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:36px}
+  .home .mast,.home .foot{grid-column:1/-1}
+  .home .cases{grid-column:2;grid-row:2;align-content:start}
+  .home .side{grid-column:1;grid-row:2}
+  .side{display:grid;gap:22px;align-content:start}
+  .play{grid-template-columns:270px minmax(0,1fr);column-gap:24px}
+  .slipcase{position:sticky;top:16px}
+  .meters{flex-direction:column}
+}
+@media (max-width:879px){ .side{display:grid;gap:22px} }
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="pop" role="status" hidden></div>
+<script>
+'use strict';
+
+/* ================= Built-in cases (hand-written, original) ================= */
+const STAGES = [
+{
+  id:'late-shipment', ref:'DL-0412', title_zh:'晚到的貨',
+  you_zh:'海岸貿易的採購助理。',
+  scene_zh:'公司訂了 200 台印表機，卻遲遲沒出貨。你打電話給供應商。',
+  goal_zh:'讓對方答應這週五前先出貨。',
+  opponent:{name:'Mr. Grant', role_zh:'供應商業務', style_zh:'客氣，但愛打太極', voice:'rounded'},
+  turns:[
+    { line:"Thanks for calling. I'm afraid your order has been delayed.",
+      line_zh:'謝謝你來電。恐怕你們的訂單延誤了。',
+      focus:{phrase:"I'm afraid …", zh:'恐怕……（客氣地帶出壞消息，不是「害怕」）'},
+      cards:[
+        {kind:'good', text:'How long will the delay be?', zh:'會延誤多久？'},
+        {kind:'wrong', text:"Don't be afraid. It's only a small order.", zh:'別害怕，這只是一筆小訂單。',
+         why_zh:"I'm afraid 在這裡是「恐怕」，用來客氣地說出壞消息，不是真的在害怕。",
+         reaction:'Sorry? No, I mean I have bad news. Your order is going to be late.'},
+        {kind:'wrong', text:'Yes, I placed the order last week.', zh:'對，我上週下的訂單。',
+         why_zh:'對方在告訴你壞消息：貨會晚到。這句只是確認下單時間，沒有回應到重點。',
+         reaction:"Right, I can see that. But the problem is that it won't arrive on time."}
+      ]},
+    { line:"About two weeks. We're waiting for some parts from our factory.",
+      line_zh:'大約兩週。我們還在等工廠的一些零件。',
+      focus:{phrase:'within five business days', zh:'五個工作天「之內」（within ＋一段時間）'},
+      cards:[
+        {kind:'good', text:'But we confirmed the order on the 8th. It should ship within five business days.', zh:'可是我們 8 號就確認訂單了，應該在五個工作天內出貨。'},
+        {kind:'wrong', text:'But we confirmed the order on the 8th. It should ship until five business days.', zh:'（until 用在這裡不通）',
+         why_zh:'until 是「一直持續到某個時間點」，後面接時間點，例如 until Friday。要說「幾天之內」得用 within。',
+         reaction:"Until five business days? Sorry, I don't follow. What do you mean?"},
+        {kind:'wrong', text:'But we confirmed the order on the 8th. It should ship since five business days.', zh:'（since 用在這裡不通）',
+         why_zh:'since 是「自從」，後面接起點，例如 since Monday。要說「幾天之內」得用 within。',
+         reaction:"Since five business days? I'm not sure I understand you."}
+      ]},
+    { line:'Unfortunately, we never guarantee shipping dates.',
+      line_zh:'很遺憾，我們從不保證出貨日期。',
+      focus:{phrase:'never guarantee', zh:'從不保證（漏聽 never，意思就完全相反）'},
+      cards:[
+        {kind:'good', text:'Your confirmation email says orders confirmed before the 10th are guaranteed to ship within five business days.', zh:'你們的確認信寫著：10 號前確認的訂單，保證五個工作天內出貨。'},
+        {kind:'wrong', text:"That's great. Thank you for the guarantee.", zh:'太好了，謝謝你們的保證。',
+         why_zh:'對方說的是 never guarantee（從不保證），他是在拒絕你。漏聽 never，意思就完全相反。',
+         reaction:'No, no. I said we never guarantee dates. There is no guarantee.'},
+        {kind:'wrong', text:'The shipping cost is too high for us.', zh:'運費對我們來說太高了。',
+         why_zh:'現在談的是出貨「日期」，不是運「費」。',
+         reaction:"We're not talking about the cost. I'm talking about the shipping date."}
+      ]},
+    { line:"Oh. Let me check... You're right. But the earliest I can do is next Wednesday.",
+      line_zh:'喔，我查一下……你說得對。但我最快只能下週三。',
+      focus:{phrase:'the earliest I can do', zh:'我「最快」只能做到……（是在設下限，不是好消息）'},
+      cards:[
+        {kind:'good', text:'We need the printers by this Friday. Could you send what you have in stock first?', zh:'我們這週五前就需要印表機。可以先把現有庫存寄來嗎？'},
+        {kind:'wrong', text:'Great, earlier is better. See you next Wednesday.', zh:'太好了，越早越好。下週三見。',
+         why_zh:'the earliest I can do is next Wednesday 是「最快也要下週三」，比你要的週五還晚。這句等於直接接受了。',
+         reaction:'So next Wednesday works for you? I thought you were in a hurry. Wednesday is the earliest I can do.'},
+        {kind:'wrong', text:'I checked it too. The email was sent on Monday.', zh:'我也查過了，那封信是星期一寄的。',
+         why_zh:'對方已經認了，現在提出新的日期（下週三）。你要回應的是這個日期行不行。',
+         reaction:"That's fine, but about the date... the earliest I can do is next Wednesday."}
+      ]},
+    { line:'We have 120 units in stock. I could ship those tomorrow and the rest next week.',
+      line_zh:'我們有 120 台庫存。我可以明天先出這些，剩下的下週出。',
+      focus:{phrase:'in stock / the rest', zh:'有庫存／剩下的（不是「股票」和「休息」）'},
+      cards:[
+        {kind:'good', text:'That works. Please ship the 120 units tomorrow and confirm the date for the rest by email.', zh:'可以。請明天先出 120 台，剩下的出貨日期再用 email 跟我確認。'},
+        {kind:'wrong', text:"No, thank you. We don't need to rest.", zh:'不用了，謝謝，我們不需要休息。',
+         why_zh:'the rest 在這裡是「剩下的（貨）」，不是「休息」。',
+         reaction:'Rest? No, I mean the rest of your order. The other 80 printers.'},
+        {kind:'wrong', text:'How much is one share of your stock?', zh:'你們的股票一股多少錢？',
+         why_zh:'in stock 是「有庫存」，跟股票沒有關係。',
+         reaction:'Stock? Oh, no. I mean we have 120 printers in our warehouse right now.'}
+      ]}
+  ],
+  win_line:"All right. 120 units go out tomorrow, and I'll email you the date for the rest. Sorry for the trouble.",
+  win_line_zh:'好的，120 台明天出貨，剩下的日期我再寄信給你。造成困擾很抱歉。',
+  lose_line:"I'm sorry, but I have another call. Please send us an email instead. Goodbye.",
+  lose_line_zh:'抱歉，我有另一通電話。請改寄 email 給我們，再見。'
+},
+{
+  id:'missing-room', ref:'HT-2207', title_zh:'消失的訂房',
+  you_zh:'到外地出差的業務。',
+  scene_zh:'深夜抵達飯店，櫃檯卻說找不到你的訂房。',
+  goal_zh:'今晚拿到房間，而且不加價。',
+  opponent:{name:'Ms. Rivera', role_zh:'飯店櫃檯人員', style_zh:'照規定辦事，講話很快', voice:'airy'},
+  turns:[
+    { line:"Good evening. I'm sorry, but I can't find a reservation under your name.",
+      line_zh:'晚安。很抱歉，我找不到用您名字登記的訂房。',
+      focus:{phrase:"can't find a reservation", zh:'找不到訂房（find 聽起來很像 fine）'},
+      cards:[
+        {kind:'good', text:'I booked it online last week. Here is my confirmation number.', zh:'我上週在網路上訂的。這是我的確認號碼。'},
+        {kind:'wrong', text:"Yes, I'm fine. Thank you for asking.", zh:'是的，我很好，謝謝關心。',
+         why_zh:"對方說的是 can't find（找不到），不是在問你好不好（fine）。這兩個字聽起來很像。",
+         reaction:"I'm glad to hear that, but I still can't find your reservation."},
+        {kind:'wrong', text:'The room was very clean and quiet.', zh:'房間很乾淨也很安靜。',
+         why_zh:'你還沒入住。對方是說找不到你的訂房紀錄。',
+         reaction:"You haven't checked in yet. The problem is that I can't find your booking."}
+      ]},
+    { line:'Thank you. I see it now. It was booked for tomorrow night, not tonight.',
+      line_zh:'謝謝。我看到了。訂的是明天晚上，不是今晚。',
+      focus:{phrase:'for tomorrow night, not tonight', zh:'是明晚，不是今晚（注意 not 後面的字）'},
+      cards:[
+        {kind:'good', text:'That must be a mistake. Do you have any rooms available tonight?', zh:'那一定是弄錯了。今晚還有空房嗎？'},
+        {kind:'wrong', text:'Great. Tonight is perfect. Can I have my key?', zh:'太好了，今晚剛好。可以給我鑰匙嗎？',
+         why_zh:'對方說的是 for tomorrow night, not tonight：訂的是明晚，今晚沒有你的房間。',
+         reaction:"I'm sorry, but the booking is for tomorrow. I have no room under your name tonight."},
+        {kind:'wrong', text:"I'd like a wake-up call at six, please.", zh:'請在六點叫我起床。',
+         why_zh:'房間都還沒著落，要先解決今晚有沒有房間。',
+         reaction:"I can't arrange that yet. Your room is booked for tomorrow, not tonight."}
+      ]},
+    { line:"We're almost fully booked. The only room left is a suite, and it's eighty dollars more.",
+      line_zh:'我們幾乎客滿了。只剩一間套房，要多八十美元。',
+      focus:{phrase:'eighty dollars more', zh:'多 80 美元（eighty 和 eighteen 很容易聽錯）'},
+      cards:[
+        {kind:'good', text:"I chose tonight's date when I booked. Could I have the suite at no extra charge?", zh:'我訂的時候選的是今晚。可以讓我住套房但不另外收費嗎？'},
+        {kind:'wrong', text:"Eighteen dollars is fine. I'll take it.", zh:'十八美元沒問題，我要了。',
+         why_zh:'對方說的是 eighty（80），不是 eighteen（18）。-ty 和 -teen 是聽力常見的陷阱，而且你的目標是不加價。',
+         reaction:"Eighteen? No, it's eighty dollars more. Eight-zero."},
+        {kind:'wrong', text:"I've already read that book. It was great.", zh:'那本書我看過了，很好看。',
+         why_zh:'fully booked 是「訂滿了、客滿」，不是在講書。',
+         reaction:'Book? Oh, no. I mean almost all of our rooms are taken tonight.'}
+      ]},
+    { line:"I'm not authorized to do that. I'd have to ask my manager.",
+      line_zh:'我沒有權限這麼做。我得問我們經理。',
+      focus:{phrase:'be authorized to', zh:'有權限做……（not authorized ＝沒有權限）'},
+      cards:[
+        {kind:'good', text:'I understand. Could you ask the manager now? I can wait here.', zh:'我了解。可以現在請教經理嗎？我可以在這裡等。'},
+        {kind:'wrong', text:"Oh, you're the manager? Great, then please approve it.", zh:'喔，你就是經理？太好了，那請你批准。',
+         why_zh:"I'd have to ask my manager 是「我得去問我的經理」。她自己不是經理，也沒有權限。",
+         reaction:"No, I'm not the manager. I need to ask my manager first."},
+        {kind:'wrong', text:'Thank you for the upgrade. Which floor is it on?', zh:'謝謝你幫我升等。在幾樓？',
+         why_zh:"I'm not authorized 是「我沒有權限」，她還沒答應任何事。",
+         reaction:"I haven't upgraded you yet. I'm not allowed to do that by myself."}
+      ]},
+    { line:'My manager says we can waive the extra charge, but breakfast is not included.',
+      line_zh:'經理說可以免除加價，但不含早餐。',
+      focus:{phrase:'waive the extra charge', zh:'免收這筆加價（waive ＝免除費用）'},
+      cards:[
+        {kind:'good', text:"That's fine. I'll take the suite without breakfast. Thank you for your help.", zh:'沒問題，我就住不含早餐的套房。謝謝你的幫忙。'},
+        {kind:'wrong', text:"Eighty dollars more is too expensive. I'll find another hotel.", zh:'多八十美元太貴了，我去找別家飯店。',
+         why_zh:'waive the extra charge 是「免收加價」。對方已經答應你的要求，這句反而把談成的條件推掉了。',
+         reaction:"But you don't have to pay it. We're removing the extra charge for you."},
+        {kind:'wrong', text:"Good. I'd like the free breakfast at seven, as you said.", zh:'好，就照你說的，七點吃免費早餐。',
+         why_zh:'對方說的是 breakfast is not included（不含早餐）。漏聽 not，意思就反了。',
+         reaction:"I'm sorry, I said breakfast is not included. Only the extra room charge is removed."}
+      ]}
+  ],
+  win_line:'Here is your key card. The suite is on the ninth floor. Have a good night.',
+  win_line_zh:'這是您的房卡，套房在九樓。祝您晚安。',
+  lose_line:"I'm sorry, there are other guests waiting. Please step aside while I help them.",
+  lose_line_zh:'抱歉，後面還有其他客人在等。請您先到旁邊，我先服務他們。'
+},
+{
+  id:'meeting-room', ref:'OF-0931', title_zh:'會議室攻防',
+  you_zh:'業務部的專員。',
+  scene_zh:'星期四下午兩點，你要在有投影機的 B 會議室幫客戶做展示，但行銷部的同事已經先訂走了。',
+  goal_zh:'讓她把 B 會議室讓給你。',
+  opponent:{name:'Dana Brooks', role_zh:'行銷部同事', style_zh:'強勢，時間很趕', voice:'glassy'},
+  turns:[
+    { line:"Hi. I heard you wanted to talk about Thursday. What's this about?",
+      line_zh:'嗨，聽說你想談星期四的事。是什麼事？',
+      focus:{phrase:"What's this about?", zh:'這是關於什麼事？（about 在這裡是「關於」，不是「大約」）'},
+      cards:[
+        {kind:'good', text:"It's about Conference Room B. I need it at two o'clock for a client demo.", zh:'是關於 B 會議室。我兩點需要用它幫客戶做展示。'},
+        {kind:'wrong', text:"It's about two kilometers from here.", zh:'離這裡大約兩公里。',
+         why_zh:"What's this about? 是「這是關於什麼事？」，不是在問「大約多遠」。",
+         reaction:'Two kilometers? No, I mean, what do you want to talk about?'},
+        {kind:'wrong', text:"Yes, I'm free on Thursday.", zh:'對，我星期四有空。',
+         why_zh:'對方問的是「什麼事」，不是問你有沒有空。',
+         reaction:'OK... but what did you want to discuss?'}
+      ]},
+    { line:"Room B? But I reserved it for my team meeting. Why don't you use Room A?",
+      line_zh:'B 會議室？可是我已經訂給我們團隊開會了。你怎麼不用 A 會議室？',
+      focus:{phrase:"Why don't you …?", zh:'你何不……？（這是建議，不是真的在問原因）'},
+      cards:[
+        {kind:'good', text:"Room A doesn't have a projector, and I need one for the demo.", zh:'A 會議室沒有投影機，而我做展示需要投影機。'},
+        {kind:'wrong', text:"Because I didn't use it yesterday.", zh:'因為我昨天沒有用。',
+         why_zh:"Why don't you use Room A? 是在「建議」你改用 A 會議室。要回答接不接受和理由，不是解釋過去為什麼沒用。",
+         reaction:"Yesterday? I'm talking about Thursday. Can't you just use Room A?"},
+        {kind:'wrong', text:'The team meeting was very productive.', zh:'那場團隊會議很有成效。',
+         why_zh:'她的會議還沒開，而且她是在建議你改用 A 會議室。',
+         reaction:"My meeting hasn't happened yet. I'm asking if you could use Room A instead."}
+      ]},
+    { line:'I see. How many people are you expecting for the demo?',
+      line_zh:'了解。你預計會有多少人來看展示？',
+      focus:{phrase:'How many people …?', zh:'問的是「幾個人」（不是 How long「多久」）'},
+      cards:[
+        {kind:'good', text:"Eight, including three people from the client's office.", zh:'八個人，包含客戶那邊的三位。'},
+        {kind:'wrong', text:'It will take about forty minutes.', zh:'大概要四十分鐘。',
+         why_zh:'對方問的是 How many people（幾個人），不是 How long（多久）。',
+         reaction:'No, not how long. How many people will be there?'},
+        {kind:'wrong', text:'I expect it will go well.', zh:'我預期會很順利。',
+         why_zh:'expecting 在這裡是「預計會來」的人數。對方問的是幾個人。',
+         reaction:'I hope so too. But how many people are coming?'}
+      ]},
+    { line:"My meeting is only five people. But I can't postpone it. We have a deadline on Friday.",
+      line_zh:'我的會議只有五個人。但我沒辦法延後，我們星期五要截止。',
+      focus:{phrase:"can't postpone", zh:'沒辦法延後（postpone ＝延期）'},
+      cards:[
+        {kind:'good', text:"You don't have to postpone it. Could you move it to Room A at the same time?", zh:'你不必延後。可以同一時間改到 A 會議室開嗎？'},
+        {kind:'wrong', text:'OK, then please postpone it until Friday.', zh:'好，那請你把它延到星期五。',
+         why_zh:"她說的是 I can't postpone it（沒辦法延後），而且星期五就是截止日。這句等於沒聽懂她的話。",
+         reaction:"I just told you I can't postpone it. Friday is our deadline."},
+        {kind:'wrong', text:'The deadline was extended last month.', zh:'截止日上個月延長過了。',
+         why_zh:'她說的是這週五有截止日。你需要提出一個讓兩邊都能開會的辦法。',
+         reaction:"That was a different project. This one is due on Friday, so I can't move my meeting to another day."}
+      ]},
+    { line:"Room A at two... That could work. But could you book it for me? I'm in meetings all morning.",
+      line_zh:'兩點在 A 會議室……應該可以。但你可以幫我訂嗎？我整個早上都在開會。',
+      focus:{phrase:'book (v.)', zh:'預訂（book 當動詞，不是「書」）'},
+      cards:[
+        {kind:'good', text:"Sure. I'll book Room A for you right now and send you the confirmation.", zh:'當然。我現在就幫你訂 A 會議室，再把確認信寄給你。'},
+        {kind:'wrong', text:"Sure. I'll bring the book to your desk.", zh:'當然，我把書拿到你位子上。',
+         why_zh:'book 在這裡是動詞「預訂」，不是名詞「書」。',
+         reaction:'A book? No, I mean could you reserve Room A for me?'},
+        {kind:'wrong', text:"No, I wasn't in the meeting this morning.", zh:'不，我今天早上沒有去開會。',
+         why_zh:'她是說她自己整個早上都要開會，所以請你幫忙訂。她不是在問你有沒有去開會。',
+         reaction:"I mean I'm busy all morning. That's why I'm asking you to book the room."}
+      ]}
+  ],
+  win_line:'Perfect. Room B is yours on Thursday. Good luck with the demo.',
+  win_line_zh:'太好了。星期四 B 會議室就給你用。祝展示順利。',
+  lose_line:"Look, I really have to go. Let's talk about this another time.",
+  lose_line_zh:'欸，我真的得走了。這件事改天再說吧。'
+}
+];
+
+const LEVELS = {
+  A:{label:'初學', rate:0.85, desc:'beginner, around CEFR A2: short sentences and very common workplace words'},
+  B:{label:'中級', rate:1,    desc:'intermediate, around CEFR B1: everyday business vocabulary and natural sentence length'},
+  C:{label:'進階', rate:1.12, desc:'upper-intermediate, around CEFR B2: idiomatic business English, indirect replies and some longer sentences'}
+};
+const VOICES = ['buttery','airy','glassy','rounded'];
+const PATIENCE = 4;
+const LETTERS = ['A','B','C'];
+const AI_GONE = new Set(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed']);
+
+/* ================= small helpers ================= */
+const app = document.getElementById('app');
+const pop = document.getElementById('pop');
+function h(tag, props, ...kids){
+  const n = document.createElement(tag);
+  if (props) for (const [k,v] of Object.entries(props)){
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'disabled' || k === 'checked' || k === 'hidden') n[k] = !!v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(3)){
+    if (kid == null || kid === false) continue;
+    n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return n;
+}
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function clean(t){ return String(t||'').replace(/\s+/g,' ').replace(/^["“”']+|["“”']+$/g,'').trim().slice(0,260); }
+function shortName(name){ const p = String(name||'').replace(/\./g,'').trim().split(/\s+/); return (p[p.length-1]||'THEM').toUpperCase().slice(0,10); }
+function str(v, max){ return typeof v === 'string' ? v.trim().slice(0,max) : ''; }
+
+/* ================= notebook (this browser only) ================= */
+const NB_KEY = 'deal-notebook-v1';
+const notebook = (function(){
+  const base = {weak:[], stars:{}, level:'A', played:[]};
+  try { const got = JSON.parse(localStorage.getItem(NB_KEY) || '{}'); return Object.assign(base, got && typeof got === 'object' ? got : {}); }
+  catch(e){ return base; }
+})();
+if (!Array.isArray(notebook.weak)) notebook.weak = [];
+if (!Array.isArray(notebook.played)) notebook.played = [];
+if (!notebook.stars || typeof notebook.stars !== 'object') notebook.stars = {};
+if (!LEVELS[notebook.level]) notebook.level = 'A';
+function saveNotebook(){ try { localStorage.setItem(NB_KEY, JSON.stringify(notebook)); } catch(e){} }
+function addWeak(phrase, zh){
+  if (!phrase) return;
+  const k = phrase.toLowerCase();
+  const f = notebook.weak.find(x => String(x.phrase).toLowerCase() === k);
+  if (f) f.n = (f.n||1) + 1; else notebook.weak.unshift({phrase, zh:zh||'', n:1});
+  if (notebook.weak.length > 30) notebook.weak.length = 30;
+}
+
+/* ================= state ================= */
+function freshState(){
+  return { screen:'home', level:notebook.level, stage:null, order:[], turn:0, patience:PATIENCE, mistakes:0, stars:0,
+           log:[], removed:[], stumbles:[], looked:[], peeked:[], voice:false, listenFirst:false, showZh:false,
+           outcome:null, busy:false, gen:{status:'idle', stage:null, msg:'', done:0, used:[]} };
+}
+let S = freshState();
+let sampleApi = null, capsKnown = false, aiOff = false;
+let ttsApi = null, speech = 'none', speaking = false;
+let genCtl = null;
+const glossCache = new Map();
+const aiReady = () => !!sampleApi && !aiOff;
+
+/* ================= speech ================= */
+function setSpeech(t){
+  if (t){
+    ttsApi = t; speech = 'claude';
+    try { t.onState(({state}) => { speaking = state !== 'idle'; paintSpeakBtn(); }); } catch(e){}
+  } else if ('speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function'){
+    speech = 'browser';
+  } else speech = 'none';
+  if (S.screen === 'brief' || S.screen === 'play') render();
+}
+function speechLost(){
+  speech = 'none'; speaking = false; S.voice = false;
+  for (const e of S.log) e.veil = false;
+  render();
+}
+function say(text){
+  if (!S.voice || !text || speech === 'none') return;
+  const rate = LEVELS[S.level].rate;
+  if (speech === 'claude'){
+    ttsApi.speak(text, {voice:S.stage.opponent.voice, rate, language:'en'}).catch(e => {
+      if (e && (e.code === 'not_granted' || e.code === 'unavailable')) speechLost();
+    });
+  } else {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = rate;
+      u.onstart = () => { speaking = true; paintSpeakBtn(); };
+      u.onend = u.onerror = () => { speaking = false; paintSpeakBtn(); };
+      window.speechSynthesis.speak(u);
+    } catch(e){ speechLost(); }
+  }
+}
+function hush(){
+  if (speech === 'claude' && ttsApi) ttsApi.stop().catch(() => {});
+  else if (speech === 'browser') { try { window.speechSynthesis.cancel(); } catch(e){} }
+  speaking = false; paintSpeakBtn();
+}
+function lastThem(){ for (let i=S.log.length-1;i>=0;i--) if (S.log[i].who === 'them' && S.log[i].text) return S.log[i]; return null; }
+function sayLast(){ const e = lastThem(); if (e) say(e.text); }
+function paintSpeakBtn(){
+  const b = document.getElementById('speak-btn');
+  if (b) b.textContent = speaking ? '停止播放' : '再聽一次';
+}
+
+/* ================= game flow ================= */
+function openBrief(stage){ S.stage = stage; S.screen = 'brief'; render(); window.scrollTo(0,0); }
+function goHome(){ hush(); closePop(); S.screen = 'home'; render(); window.scrollTo(0,0); }
+function veilNow(){ return S.voice && S.listenFirst; }
+function startGame(withVoice){
+  S.voice = !!withVoice && speech !== 'none';
+  S.turn = 0; S.patience = PATIENCE; S.mistakes = 0; S.stars = 0; S.log = []; S.removed = []; S.stumbles = [];
+  S.looked = []; S.peeked = []; S.outcome = null; S.busy = false; S.showZh = false;
+  S.order = S.stage.turns.map(() => shuffle([0,1,2]));
+  S.screen = 'play';
+  const t = S.stage.turns[0];
+  S.log.push({who:'them', text:t.line, zh:t.line_zh, veil:veilNow()});
+  render(); window.scrollTo(0,0);
+  sayLast();
+}
+function finish(){
+  S.stars = S.outcome === 'win' ? (S.mistakes === 0 ? 3 : S.mistakes === 1 ? 2 : 1) : 0;
+  if (!S.stage.ai) notebook.stars[S.stage.id] = Math.max(notebook.stars[S.stage.id] || 0, S.stars);
+  for (const s of S.stumbles) addWeak(s.phrase, s.zh);
+  for (const ti of S.peeked){ const f = S.stage.turns[ti].focus; addWeak(f.phrase, f.zh); }
+  for (const w of S.looked) addWeak(w.word, w.zh);
+  if (S.stage.ai && !notebook.played.includes(S.stage.title_zh)){ notebook.played.push(S.stage.title_zh); if (notebook.played.length > 12) notebook.played.shift(); }
+  saveNotebook();
+}
+async function playCard(ci){
+  if (S.busy || S.outcome) return;
+  closePop();
+  const stage = S.stage, turnAt = S.turn, t = stage.turns[turnAt], card = t.cards[ci];
+  const good = card.kind === 'good';
+  S.log.push({who:'you', text:card.text, ok:good});
+  S.showZh = false;
+  if (good){
+    S.turn++; S.removed = [];
+    if (S.turn >= stage.turns.length){
+      S.outcome = 'win';
+      S.log.push({who:'them', text:stage.win_line, zh:stage.win_line_zh});
+      finish();
+    } else {
+      const n = stage.turns[S.turn];
+      S.log.push({who:'them', text:n.line, zh:n.line_zh, veil:veilNow()});
+    }
+    render(); sayLast(); return;
+  }
+  S.patience--; S.mistakes++; S.removed.push(ci);
+  if (!S.stumbles.some(s => s.turn === turnAt)) S.stumbles.push({turn:turnAt, phrase:t.focus.phrase, zh:t.focus.zh, why:card.why_zh});
+  if (S.patience <= 0){
+    S.outcome = 'lose';
+    S.log.push({who:'them', text:stage.lose_line, zh:stage.lose_line_zh});
+    S.log.push({who:'note', text:card.why_zh});
+    finish(); render(); sayLast(); return;
+  }
+  S.busy = true;
+  const entry = {who:'them', text:'', pending:true, live:aiReady()};
+  S.log.push(entry);
+  render();
+  const text = await reaction(stage, t, card, partial => {
+    entry.text = partial;
+    const node = document.querySelector('[data-live]');
+    if (node) node.textContent = partial;
+  });
+  if (S.stage !== stage || S.screen !== 'play') return;   // the player left meanwhile
+  entry.text = text.text; entry.live = text.live; entry.pending = false; entry.veil = false;
+  S.log.push({who:'note', text:card.why_zh});
+  S.busy = false;
+  render(); say(entry.text);
+}
+async function reaction(stage, t, card, onPartial){
+  if (!aiReady()) return {text:card.reaction, live:false};
+  const o = stage.opponent;
+  const talk = S.log.filter(e => e.who !== 'note' && e.text).map(e => (e.who === 'them' ? o.name : 'Learner') + ': ' + e.text).join('\n');
+  const prompt =
+`You are playing a character in a short role-play game that helps Taiwanese adults practise English for the TOEIC test.
+
+Character: ${o.name}, ${o.role_zh}. Personality: ${o.style_zh}.
+Situation: ${stage.scene_zh} The learner plays: ${stage.you_zh} The learner's goal: ${stage.goal_zh}
+Your patience left: ${S.patience} of ${PATIENCE}. Lower means more impatient, but you stay professional and never insult anyone.
+
+Conversation so far:
+${talk}
+
+The learner's last reply does not work. Reason: ${card.why_zh}
+
+Write what ${o.name} says next, in English only.
+- One or two short sentences, 25 words at most.
+- React the way a real person would to that reply (puzzled, surprised or a little impatient). Then make your point from your previous line again in simpler words, so the learner can try another reply to the same point.
+- Do not explain grammar, do not teach, and do not say what the learner should have said.
+- Use words a learner at this level can follow: ${LEVELS[S.level].desc}.
+- Do not call the learner sir, madam, Mr. or Ms.
+- Plain text only: no quotation marks, no stage directions, no speaker name.`;
+  try {
+    const res = await sampleApi(prompt, {modelTier:'quick', cache:false, onText: ({text}) => onPartial(clean(text))});
+    const out = clean(res && res.text);
+    return out ? {text:out, live:true} : {text:card.reaction, live:false};
+  } catch(e){
+    if (e && AI_GONE.has(e.code)) aiOff = true;
+    return {text:card.reaction, live:false};
+  }
+}
+function peek(){
+  S.showZh = !S.showZh;
+  if (S.showZh){
+    if (!S.peeked.includes(S.turn)) S.peeked.push(S.turn);
+    const e = lastThem(); if (e) e.veil = false;
+  }
+  render();
+}
+
+/* ================= word lookup ================= */
+let popOpen = false, popToken = 0;
+function closePop(){ pop.hidden = true; popOpen = false; popToken++; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && popOpen){ e.preventDefault(); closePop(); } });
+document.addEventListener('click', e => { if (popOpen && !pop.contains(e.target) && !(e.target.classList && e.target.classList.contains('w'))) closePop(); });
+async function lookup(btn, word, sentence){
+  if (!aiReady()) return;
+  const token = ++popToken;
+  const zhNode = h('span', {text:'查詢中…'});
+  pop.replaceChildren(h('strong', {text:word}), zhNode);
+  pop.hidden = false; popOpen = true;
+  const r = btn.getBoundingClientRect();
+  const left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8));
+  pop.style.left = left + 'px';
+  pop.style.top = (r.bottom + window.scrollY + 6) + 'px';
+  const key = word.toLowerCase() + '|' + sentence;
+  let zh = glossCache.get(key);
+  if (!zh){
+    try {
+      const res = await sampleApi(
+`A Taiwanese adult learning English tapped the word "${word}" in this sentence:
+"${sentence}"
+Reply in Traditional Chinese as used in Taiwan with only the meaning of that word as it is used in this sentence, 12 characters at most. No English, no romanization, no closing punctuation.`,
+        {modelTier:'quick'});
+      zh = clean(res && res.text).slice(0, 30);
+      if (zh) glossCache.set(key, zh);
+    } catch(e){
+      if (e && AI_GONE.has(e.code)){ aiOff = true; closePop(); render(); return; }
+      if (token === popToken) zhNode.textContent = e && e.code === 'rate_limited' ? '查太快了，等一下再試。' : '這次沒查到，再點一次試試。';
+      return;
+    }
+  }
+  if (!zh) { if (token === popToken) zhNode.textContent = '這次沒查到，再點一次試試。'; return; }
+  if (token === popToken) zhNode.textContent = zh;
+  if (!S.outcome && !S.looked.some(x => x.word.toLowerCase() === word.toLowerCase())) S.looked.push({word, zh});
+}
+
+/* ================= AI case writer + reviewer ================= */
+function topWeak(){ return notebook.weak.slice().sort((a,b) => (b.n||1) - (a.n||1)).slice(0,6); }
+function writerPrompt(weak){
+  const played = ['a late printer shipment from a supplier','a missing hotel reservation','two colleagues who both need the same meeting room'].concat(notebook.played).join('; ');
+  const weakLine = weak.length
+    ? `- The learner recently struggled with: ${weak.map(w => w.phrase).join('; ')}. Work two or three of these naturally into the character's lines where they fit the scene.\n`
+    : '';
+  return `You are writing one level of a role-play game in which a Taiwanese adult practises English for the TOEIC Listening & Reading test by negotiating with a character.
+
+How the game works: the character says a line. The learner sees three reply cards and taps one. Exactly one card is a good reply. If the learner taps a wrong card, the character reacts and the learner tries again on the same point. After 5 good replies the learner wins.
+
+Write a new level.
+- Setting: an everyday workplace or business-travel situation of the kind TOEIC uses (for example purchasing, invoices and billing, flights, restaurants for clients, office equipment, scheduling, hiring and personnel, banking, facilities, customer service). Do not reuse these settings, already played: ${played}.
+- The learner has a clear goal and the character stands in the way: stalling, refusing, quoting a rule, or misunderstanding. The character is professional, never rude or insulting, and never calls the learner sir, madam, Mr. or Ms.
+- Learner level: ${LEVELS[S.level].desc}.
+- Exactly 5 turns. The lines must read as one continuous conversation: each character line after the first responds to the learner having said the good card of the turn before.
+- Each turn tests one thing TOEIC learners often get wrong, such as: a polite phrase taken literally ("I'm afraid…"), a word with two meanings (book, rest, stock), similar-sounding words or numbers (eighty / eighteen), a missed negative, answering the wrong question word (when / where / how many / how long), a suggestion mistaken for a question ("Why don't you…?"), an indirect answer, a preposition of time (by / until / within), or a word form. Use a different one in each turn.
+- Cards: one "good" card that replies sensibly and moves the learner toward the goal, and two "wrong" cards. A wrong card must be clearly wrong to a fluent speaker (it misunderstands the line, answers a different question, gives the goal away, or contains a real grammar error) yet tempting to a learner who made the mistake being tested. Never write two cards that could both be reasonable replies. Keep the three cards similar in length; each card is 1 or 2 sentences, 22 words at most.
+- For each wrong card also write "why_zh": one or two sentences telling the learner in plain words what they misread; and "reaction": what the character would say back in English, 1 or 2 short sentences. The reaction responds like a real person and then makes the same point again in simpler words, so the remaining cards still fit. It must not state the good reply.
+- "focus": the phrase in the character's line that the turn tests, with a short gloss.
+${weakLine}- Everything must be original. Do not copy from any real test or textbook.
+- All Chinese text is Traditional Chinese as used in Taiwan.
+
+Reply with only one JSON object in exactly this shape, no Markdown:
+{"title_zh":"關卡名，四到八個字","you_zh":"學習者扮演的角色，一句話","scene_zh":"狀況說明，兩句話以內","goal_zh":"學習者的目標，一句話",
+"opponent":{"name":"an English name such as Ms. Chen","role_zh":"職稱","style_zh":"個性，十個字以內","voice":"one of: buttery, airy, glassy, rounded"},
+"turns":[{"line":"what the character says","line_zh":"中文翻譯","focus":{"phrase":"the tested phrase","zh":"中文說明"},
+"cards":[{"kind":"good","text":"...","zh":"中文翻譯"},{"kind":"wrong","text":"...","zh":"中文翻譯","why_zh":"...","reaction":"..."},{"kind":"wrong","text":"...","zh":"中文翻譯","why_zh":"...","reaction":"..."}]}],
+"win_line":"the character's closing line when the learner succeeds","win_line_zh":"中文翻譯",
+"lose_line":"what the character says when their patience runs out and they end the conversation","lose_line_zh":"中文翻譯"}`;
+}
+function normalizeStage(raw){
+  const bad = () => { throw {code:'bad_shape'}; };
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.turns) || raw.turns.length < 4 || raw.turns.length > 6) bad();
+  const op = raw.opponent || {};
+  const stage = {
+    id:'ai-' + Date.now(), ai:true, ref:'AI-' + String(Math.floor(1000 + Math.random()*9000)),
+    title_zh:str(raw.title_zh,24), you_zh:str(raw.you_zh,80), scene_zh:str(raw.scene_zh,200), goal_zh:str(raw.goal_zh,120),
+    opponent:{name:str(op.name,30), role_zh:str(op.role_zh,30), style_zh:str(op.style_zh,40), voice:VOICES.includes(op.voice) ? op.voice : 'buttery'},
+    turns:[], win_line:str(raw.win_line,260), win_line_zh:str(raw.win_line_zh,200), lose_line:str(raw.lose_line,260), lose_line_zh:str(raw.lose_line_zh,200)
+  };
+  if (!stage.title_zh || !stage.goal_zh || !stage.opponent.name || !stage.win_line || !stage.lose_line) bad();
+  for (const t of raw.turns){
+    if (!t || !Array.isArray(t.cards) || t.cards.length !== 3) bad();
+    const f = t.focus || {};
+    const turn = {line:str(t.line,300), line_zh:str(t.line_zh,200), focus:{phrase:str(f.phrase,60), zh:str(f.zh,80)}, cards:[]};
+    if (!turn.line || !turn.focus.phrase) bad();
+    for (const c of t.cards){
+      const card = {kind:c && c.kind === 'good' ? 'good' : 'wrong', text:str(c && c.text,260), zh:str(c && c.zh,160)};
+      if (!card.text) bad();
+      if (card.kind === 'wrong'){
+        card.why_zh = str(c.why_zh,220); card.reaction = clean(str(c.reaction,260));
+        if (!card.why_zh || !card.reaction) bad();
+      }
+      turn.cards.push(card);
+    }
+    if (turn.cards.filter(c => c.kind === 'good').length !== 1) bad();
+    stage.turns.push(turn);
+  }
+  return stage;
+}
+function reviewPrompt(stage){
+  const o = stage.opponent, key = [], hist = [];
+  let body = '';
+  stage.turns.forEach((t,i) => {
+    const ord = shuffle([0,1,2]);
+    key.push(LETTERS[ord.findIndex(ci => t.cards[ci].kind === 'good')]);
+    body += `\nTurn ${i+1}\nEarlier in the conversation:\n${hist.length ? hist.join('\n') : '(nothing yet)'}\n${o.name} says: "${t.line}"\n` +
+            ord.map((ci,j) => `${LETTERS[j]}. ${t.cards[ci].text}`).join('\n') + '\n';
+    hist.push(`${o.name}: ${t.line}`, `Learner: ${t.cards.find(c => c.kind === 'good').text}`);
+  });
+  const prompt = `You are checking multiple-choice items for an English-learning game before learners see them. Be strict: a flawed item teaches learners something wrong.
+
+Situation: ${stage.scene_zh} The learner plays: ${stage.you_zh} The learner's goal: ${stage.goal_zh} The other speaker is ${o.name} (${o.role_zh}).
+
+In each turn below, ${o.name} says a line and the learner must pick the best reply from A, B and C. Judge each turn on its own, as a fluent English speaker would.
+${body}
+Reply with only a JSON array, one object per turn, in this shape:
+[{"turn":1,"best":"A","also_ok":[],"language_error":""}]
+- "best": the one reply that responds sensibly to the line and helps the learner reach the goal.
+- "also_ok": the letters of any other reply that a fluent speaker would find just as natural and appropriate. Leave it empty when the others are clearly worse (off-topic, a misunderstanding, giving the goal away, or ungrammatical).
+- "language_error": a real grammar or usage mistake in ${o.name}'s line or in your best reply; "" when there is none. Do not report style preferences.`;
+  return {prompt, key};
+}
+function judge(key, verdict){
+  if (!Array.isArray(verdict)) throw {code:'bad_shape'};
+  const bad = [];
+  key.forEach((k,i) => {
+    const v = verdict.find(x => x && Number(x.turn) === i+1);
+    const ok = v && String(v.best).trim().toUpperCase() === k &&
+               !(Array.isArray(v.also_ok) && v.also_ok.length) &&
+               !(typeof v.language_error === 'string' && v.language_error.trim());
+    if (!ok) bad.push(i+1);
+  });
+  return bad;
+}
+function paintGen(){ if (S.screen === 'home') render(); }
+async function generate(){
+  if (!aiReady() || S.gen.status === 'writing' || S.gen.status === 'reviewing') return;
+  const ctl = genCtl = new AbortController();
+  const weak = topWeak();
+  S.gen = {status:'writing', stage:null, msg:'', done:0, used:weak.map(w => w.phrase)};
+  paintGen();
+  try {
+    const raw = await sampleApi.json(writerPrompt(weak), {
+      modelTier:'default', cache:false, signal:ctl.signal,
+      onText: ({text}) => {
+        const n = Math.min(5, (text.match(/"line"\s*:/g) || []).length);
+        if (n !== S.gen.done){ S.gen.done = n; const s = document.getElementById('gen-status'); if (s) s.textContent = genStatusText(); }
+      }
+    });
+    const stage = normalizeStage(raw);
+    stage.used = S.gen.used;
+    S.gen.status = 'reviewing'; paintGen();
+    const rv = reviewPrompt(stage);
+    const verdict = await sampleApi.json(rv.prompt, {modelTier:'default', cache:false, signal:ctl.signal});
+    const bad = judge(rv.key, verdict);
+    if (bad.length) S.gen = {status:'failed', stage:null, done:0, used:[], msg:`審稿退回了這份稿子：第 ${bad.join('、')} 回合的答案不夠明確。可以請編劇重寫一份。`};
+    else S.gen = {status:'ready', stage, msg:'', done:5, used:stage.used};
+  } catch(e){
+    const code = e && e.code;
+    if (code === 'cancelled') S.gen = {status:'idle', stage:null, msg:'', done:0, used:[]};
+    else if (AI_GONE.has(code)){ aiOff = true; S.gen = {status:'idle', stage:null, msg:'', done:0, used:[]}; }
+    else {
+      const msg = code === 'rate_limited' ? 'Claude 的用量暫時到上限了，晚一點再試。'
+                : code === 'session_expired' ? '登入過期了，請重新登入後再試。'
+                : (code === 'refused' || code === 'empty_completion' || code === 'invalid_json' || code === 'bad_shape') ? '這次編劇交出來的稿子不能用，請再試一次。'
+                : '連線中斷了，請再試一次。';
+      S.gen = {status:'failed', stage:null, done:0, used:[], msg};
+    }
+  }
+  if (genCtl === ctl) genCtl = null;
+  paintGen();
+}
+function genStatusText(){
+  if (S.gen.status === 'reviewing') return '審稿中：另一次呼叫正在不看答案，把五題重做一遍。';
+  return S.gen.done ? `編劇已寫到第 ${S.gen.done} 回合（共 5 回合）…` : '編劇構思中…';
+}
+
+/* ================= screens ================= */
+function starsNode(n){ return h('span', {class:'stars', role:'img', 'aria-label':`${n} 顆章，最多 3 顆`}, [0,1,2].map(i => h('i', {class:i < n ? 'on' : ''}))); }
+function caseButton(stage){
+  return h('button', {type:'button', class:'case', onclick:() => openBrief(stage)},
+    h('span', {class:'mono', text:`REF ${stage.ref}${stage.ai ? ' · AI 編寫，已審稿' : ''}`}),
+    h('span', {class:'name', text:stage.title_zh}),
+    stage.ai ? null : starsNode(notebook.stars[stage.id] || 0),
+    h('span', {class:'who', text:`對手：${stage.opponent.name}（${stage.opponent.role_zh}）`}));
+}
+function aiBox(){
+  const g = S.gen, box = h('div', {class:'aibox'});
+  box.append(h('span', {class:'mono', text:'AI 新案件'}));
+  if (!window.claude || typeof window.claude.use !== 'function' || (capsKnown && !sampleApi) || aiOff){
+    box.append(h('p', {text:'這裡連不上 Claude，所以只能玩內建的三個案件。在 Claude 裡開啟這個頁面並允許使用後，就能請 AI 編新對手。'}));
+    return box;
+  }
+  if (!capsKnown){ box.append(h('p', {text:'正在確認能不能連上 Claude…'})); return box; }
+  if (g.status === 'writing' || g.status === 'reviewing'){
+    box.append(h('p', {id:'gen-status', text:genStatusText()}),
+      h('p', {text:'這段時間可以先玩其他案件，回來這一頁就會看到結果。'}),
+      h('div', {class:'row'}, h('button', {type:'button', class:'btn line small', onclick:() => { if (genCtl) genCtl.abort(); }}, '停止')));
+    return box;
+  }
+  if (g.status === 'ready' && g.stage){
+    box.append(caseButton(g.stage),
+      h('div', {class:'row'}, h('button', {type:'button', class:'btn line small', onclick:generate}, '再編一個新的')));
+    return box;
+  }
+  if (g.status === 'failed') box.append(h('p', {text:g.msg}));
+  box.append(
+    h('p', {text:'Claude 會依你選的難度寫一位新對手，寫完再用另一次呼叫審稿。大約要等一到三分鐘，會用到你自己的 Claude 用量。'}),
+    notebook.weak.length ? h('p', {class:'note-line', text:'編劇會收到你的弱點清單，請對手把那些字句再用一次。'}) : null,
+    h('div', {class:'row'}, h('button', {type:'button', class:'btn', onclick:generate}, g.status === 'failed' ? '請編劇重寫' : '請 AI 編一位新對手')));
+  return box;
+}
+function homeScreen(){
+  const levelSeg = h('div', {class:'seg', role:'group', 'aria-label':'難度'},
+    Object.entries(LEVELS).map(([k,v]) => h('button', {type:'button', 'aria-pressed':String(S.level === k),
+      onclick:() => { S.level = k; notebook.level = k; saveNotebook(); render(); }}, v.label)));
+  const weak = notebook.weak.length ? h('details', {class:'weak'},
+      h('summary', {text:`弱點清單（${notebook.weak.length}）`}),
+      h('ul', null, notebook.weak.map(w => h('li', {class:'chip'}, h('b', {text:w.phrase}), h('span', {text:w.zh})))),
+      h('button', {type:'button', class:'textbtn', onclick:() => { notebook.weak = []; saveNotebook(); render(); }}, '清空清單')) : null;
+  return h('main', {class:'desk home'},
+    h('header', {class:'mast'},
+      h('div', {class:'seal', 'aria-hidden':'true', text:'成交'}),
+      h('div', null, h('h1', {text:'成交！'}), h('p', {text:'跟 AI 扮演的對手談判，把多益的聽力和閱讀練在對話裡。一局大約三到五分鐘。'}))),
+    h('section', {class:'cases'},
+      h('h2', {text:'選一個案件'}),
+      STAGES.map(caseButton),
+      aiBox()),
+    h('div', {class:'side'},
+      h('ol', {class:'howto sheet'},
+        h('li', null, h('span', {text:'對手先開口。你可以開語音用聽的，也可以直接看字。'})),
+        h('li', null, h('span', {text:'從三張回覆便條裡挑一張。只有一張真的接得上話。'})),
+        h('li', null, h('span', {text:'挑錯了，對手會有反應，耐心掉一格。四格掉光之前談完五個回合，就成交。'}))),
+      h('div', {class:'level'}, h('strong', {text:'難度'}), levelSeg, h('small', {text:'影響語音速度，以及 AI 新案件的用字。'})),
+      weak),
+    h('p', {class:'foot', text:'原型版。題目都是原創內容，不是官方試題。弱點清單和成績只存在這台裝置的瀏覽器裡。挑錯時的即時反應、查單字和 AI 新案件，會用到你自己的 Claude 用量。'}));
+}
+function briefScreen(){
+  const st = S.stage, o = st.opponent;
+  const canSpeak = speech !== 'none';
+  return h('main', {class:'desk'},
+    h('article', {class:'sheet memo'},
+      h('div', {class:'memo-head'}, h('span', {class:'mono', text:`REF ${st.ref}`}), h('span', {class:'mono', text:'任務單'})),
+      h('h1', {text:st.title_zh}),
+      h('dl', {class:'fields'},
+        h('dt', {text:'你的身分'}), h('dd', {text:st.you_zh}),
+        h('dt', {text:'狀況'}), h('dd', {text:st.scene_zh}),
+        h('dt', {text:'目標'}), h('dd', null, h('strong', {text:st.goal_zh})),
+        h('dt', {text:'對手'}), h('dd', {text:`${o.name}，${o.role_zh}。${o.style_zh}。`})),
+      h('p', {text:`一共 ${st.turns.length} 個回合。挑錯一次，對手的耐心掉一格，${PATIENCE} 格掉光就破局。看不懂可以按「看中文」，不扣分，但那一題會記進你的弱點清單。`}),
+      st.ai ? h('p', {class:'note-line', text: st.used && st.used.length
+        ? `這位對手是 AI 剛寫的，已經審過一次稿。編劇手上有你的弱點：${st.used.join('、')}。`
+        : '這位對手是 AI 剛寫的，已經審過一次稿。'}) : null,
+      canSpeak ? h('label', {class:'check'},
+        h('input', {type:'checkbox', id:'listen-first', checked:S.listenFirst, onchange:e => { S.listenFirst = e.target.checked; }}),
+        h('span', {text:'先聽再看字：對手說話時先不顯示文字，想看再點開。'})) : null,
+      h('div', {class:'actions'},
+        canSpeak ? h('button', {type:'button', class:'btn', onclick:() => startGame(true)}, '開始談判（開語音）') : null,
+        h('button', {type:'button', class:canSpeak ? 'btn line' : 'btn', onclick:() => startGame(false)}, canSpeak ? '靜音開始' : '開始談判'),
+        h('button', {type:'button', class:'textbtn', onclick:goHome}, '回案件列表'))));
+}
+function sayNode(entry, canLook){
+  const p = h('p', {class:'say'});
+  if (entry.pending){
+    if (entry.text) { p.textContent = entry.text; }
+    else p.append(h('span', {class:'dots', role:'img', 'aria-label':'對手正在回應'}, h('i'), h('i'), h('i')));
+    p.setAttribute('data-live','');
+    return p;
+  }
+  if (entry.veil){
+    p.append(h('button', {type:'button', class:'btn line small', onclick:() => { entry.veil = false; render(); }}, '顯示文字'));
+    return p;
+  }
+  if (!canLook){ p.textContent = entry.text; return p; }
+  entry.text.split(/([A-Za-z][A-Za-z'’\-]*)/).forEach((part,i) => {
+    if (i % 2) p.append(h('button', {type:'button', class:'w', title:'點一下查中文', onclick:e => lookup(e.currentTarget, part, entry.text)}, part));
+    else if (part) p.append(part);
+  });
+  return p;
+}
+function playScreen(){
+  const st = S.stage, o = st.opponent, label = shortName(o.name);
+  const t = st.turns[Math.min(S.turn, st.turns.length - 1)];
+  const cur = lastThem();
+  const log = h('ol', {class:'log sheet', 'aria-live':'polite'}, S.log.map(e => {
+    if (e.who === 'note') return h('li', {class:'note'}, h('span', {class:'who', text:'註'}), h('p', {text:e.text}));
+    const li = h('li', {class:e.who === 'them' ? 'them' : 'you ' + (e.ok ? 'ok' : 'bad')},
+      h('span', {class:'who'}, e.who === 'them' ? label : 'YOU', e.who === 'them' && e.live ? h('small', {text:'即時'}) : null),
+      sayNode(e, e.who === 'them' && aiReady()));
+    if (e.who === 'them' && e === cur && S.showZh && e.zh && !S.outcome) li.append(h('p', {class:'zh', text:e.zh}));
+    return li;
+  }));
+  let hand;
+  if (S.outcome){
+    hand = h('div', {class:'endbar sheet'},
+      h('strong', {text:S.outcome === 'win' ? '談成了。' : '對手不想再談了。'}),
+      h('button', {type:'button', class:'btn', onclick:() => { hush(); S.screen = 'result'; render(); window.scrollTo(0,0); }},
+        S.outcome === 'win' ? '蓋章結案' : '看哪裡卡住'));
+  } else {
+    const order = S.order[S.turn] || [0,1,2];
+    hand = h('div', {class:'hand'},
+      h('div', {class:'hand-head'},
+        h('h3', {text:S.busy ? '對手正在回應…' : S.removed.length ? '同一句話，再挑一次' : '你要怎麼回？'}),
+        h('button', {type:'button', class:'btn line small', 'aria-pressed':String(S.showZh), onclick:peek}, S.showZh ? '收起中文' : '看中文')),
+      h('div', {class:'slips'}, order.map((ci,j) => {
+        const c = t.cards[ci], used = S.removed.includes(ci);
+        return h('button', {type:'button', class:'slip' + (used ? ' used' : ''), disabled:used || S.busy, onclick:() => playCard(ci)},
+          h('span', {class:'tab', text:LETTERS[j]}), h('span', {class:'txt', text:c.text}),
+          S.showZh && c.zh ? h('span', {class:'zh', text:c.zh}) : null);
+      })));
+  }
+  const done = Math.min(S.turn, st.turns.length);
+  return h('main', {class:'desk play'},
+    h('aside', {class:'slipcase sheet'},
+      h('span', {class:'mono', text:`REF ${st.ref}`}),
+      h('h2', {text:st.title_zh}),
+      h('p', {class:'goal', text:`目標：${st.goal_zh}`}),
+      h('div', {class:'meters'},
+        h('div', {class:'meter', role:'img', 'aria-label':`對手的耐心剩 ${S.patience} 格，共 ${PATIENCE} 格`},
+          h('span', {class:'mono', text:'耐心'}),
+          h('span', {class:'ticks'}, Array.from({length:PATIENCE}, (_,i) => h('i', {class:i < S.patience ? '' : 'gone'})))),
+        h('div', {class:'meter', role:'img', 'aria-label':`已談完 ${done} 回合，共 ${st.turns.length} 回合`},
+          h('span', {class:'mono', text:'進度'}),
+          h('span', {class:'boxes'}, st.turns.map((_,i) => h('i', {class:i < done ? 'done' : ''}))))),
+      h('div', {class:'tools'},
+        S.voice ? h('button', {type:'button', class:'btn line small', id:'speak-btn', onclick:() => speaking ? hush() : sayLast()}, speaking ? '停止播放' : '再聽一次') : null,
+        speech !== 'none' ? h('button', {type:'button', class:'btn line small', 'aria-pressed':String(S.voice),
+          onclick:() => { if (S.voice){ hush(); S.voice = false; for (const e of S.log) e.veil = false; } else { S.voice = true; sayLast(); } render(); }},
+          S.voice ? '關掉語音' : '打開語音') : null,
+        h('button', {type:'button', class:'btn line small', onclick:goHome}, '離開'))),
+    h('section', {class:'talk'}, log, hand));
+}
+function resultScreen(){
+  const st = S.stage, win = S.outcome === 'win';
+  const reached = Math.min(st.turns.length, S.turn + (win ? 0 : 1));
+  const items = st.turns.slice(0, reached).map((t,i) => {
+    const stumble = S.stumbles.find(s => s.turn === i);
+    return h('li', null,
+      h('div', {class:'ph'}, h('b', {text:t.focus.phrase}), h('span', {text:t.focus.zh}),
+        stumble ? h('span', {class:'tag', text:'卡住'}) : null,
+        !stumble && S.peeked.includes(i) ? h('span', {class:'tag soft', text:'看過中文'}) : null),
+      h('p', {class:'en', text:`${st.opponent.name}: ${t.line}`}),
+      stumble ? h('p', {class:'note-line', text:stumble.why}) : null);
+  });
+  const saved = S.stumbles.length + S.peeked.filter(i => !S.stumbles.some(s => s.turn === i)).length + S.looked.length;
+  return h('main', {class:'desk result'},
+    h('section', {class:'verdict sheet'},
+      h('div', {class:'stamp' + (win ? '' : ' lost'), 'aria-hidden':'true', text:win ? '成交' : '破局'}),
+      h('div', null,
+        h('h1', {text:win ? (S.mistakes ? `談成了，中間卡了 ${S.mistakes} 次。` : '一次都沒卡住，漂亮成交。') : `談到第 ${S.turn + 1} 回合，對手的耐心用完了。`}),
+        win ? h('p', null, '這一局拿到 ', starsNode(S.stars)) : h('p', {text:'下面是卡住的地方。看完再談一次，同樣的話這次就接得上。'}))),
+    h('section', {class:'cases'},
+      h('h2', {text:'這一局的重點'}),
+      h('ul', {class:'review sheet'}, items)),
+    S.looked.length ? h('section', {class:'cases'},
+      h('h2', {text:'你查過的字'}),
+      h('div', {class:'weak'}, h('ul', null, S.looked.map(w => h('li', {class:'chip'}, h('b', {text:w.word}), h('span', {text:w.zh})))))) : null,
+    saved ? h('p', {class:'foot', text:`有 ${saved} 項記進了弱點清單。之後請 AI 編新對手時，編劇會請對手把這些字句再用一次。`}) : null,
+    h('div', {class:'actions'},
+      h('button', {type:'button', class:'btn', onclick:() => openBrief(st)}, '同一位對手再談一次'),
+      h('button', {type:'button', class:'btn line', onclick:goHome}, '換一個案件')));
+}
+function render(){
+  const screen = S.screen === 'brief' && S.stage ? briefScreen()
+               : S.screen === 'play' && S.stage ? playScreen()
+               : S.screen === 'result' && S.stage ? resultScreen()
+               : homeScreen();
+  app.replaceChildren(screen);
+  if (S.screen === 'play'){
+    const target = app.querySelector('.hand, .endbar');
+    if (target && S.log.length > 1){
+      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({block:'end', behavior:calm ? 'auto' : 'smooth'});
+    }
+  }
+}
+
+/* ================= boot ================= */
+function initCaps(){
+  if (!window.claude || typeof window.claude.use !== 'function'){ capsKnown = true; setSpeech(null); return; }
+  window.claude.use('sample').then(s => { sampleApi = s || null; }).catch(() => { sampleApi = null; })
+    .then(() => { capsKnown = true; if (S.screen === 'home' || (S.screen === 'play' && !S.busy)) render(); });
+  window.claude.use('tts').then(t => setSpeech(t || null)).catch(() => setSpeech(null));
+}
+function start(data){
+  if (data && typeof data === 'object' && data.screen){
+    S = Object.assign(freshState(), data);
+    S.busy = false;
+    S.log = (S.log || []).filter(e => !e.pending);
+    if (!S.gen || S.gen.status === 'writing' || S.gen.status === 'reviewing') S.gen = {status:'idle', stage:null, msg:'', done:0, used:[]};
+    if (!S.stage) S.screen = 'home';
+  }
+  render();
+  initCaps();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => S);
+if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>
